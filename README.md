@@ -6,7 +6,9 @@ API REST segura de notas personales con autenticación JWT (Access + Refresh), g
 
 ---
 
-<!-- demo -->
+**Demo (documentación interactiva):** https://securenotes-api-kyokox1.vercel.app
+
+Regístrate con un correo inventado. Los datos son de ejemplo y cualquiera puede modificarlos: no uses información real.
 
 ## Características
 
