@@ -23,7 +23,15 @@ async function bootstrap() {
     .setVersion('1.0')
     .addBearerAuth()
     .build();
-  SwaggerModule.setup('api', app, SwaggerModule.createDocument(app, config));
+  // Vercel no incluye los archivos de Swagger UI en la función: se cargan del CDN
+  const swaggerCdn = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.34.1';
+  SwaggerModule.setup('api', app, SwaggerModule.createDocument(app, config), {
+    customCssUrl: `${swaggerCdn}/swagger-ui.css`,
+    customJs: [
+      `${swaggerCdn}/swagger-ui-bundle.js`,
+      `${swaggerCdn}/swagger-ui-standalone-preset.js`,
+    ],
+  });
 
   // La raíz lleva a la documentación interactiva
   app
