@@ -6,6 +6,17 @@ API REST segura de notas personales con autenticación JWT (Access + Refresh), g
 
 ---
 
+<!-- demo -->
+
+## Características
+
+- Registro, inicio y cierre de sesión, con lista de sesiones activas.
+- Creación, consulta, edición y borrado de notas privadas.
+- Rotación de refresh tokens. Si uno se reutiliza, se cierran todas las sesiones del usuario.
+- Documentación interactiva con Swagger en `/api`.
+
+---
+
 ## Requisitos previos
 
 - Node.js 20 LTS o superior
@@ -90,6 +101,16 @@ npm run start:dev
 ```
 
 La API estará disponible en: `http://localhost:3000`
+
+---
+
+Documentación interactiva: `http://localhost:3000/api`
+
+### Uso rápido desde Swagger
+
+1. Ejecuta `POST /auth/register` con un correo y una contraseña de al menos 8 caracteres.
+2. Copia el `accessToken` de la respuesta, pulsa **Authorize** y pégalo.
+3. Crea y consulta notas desde los endpoints de `/notes`.
 
 ---
 

@@ -20,6 +20,7 @@ import { NotesModule } from './notes/notes.module';
       username: process.env.DATABASE_USER,
       password: process.env.DATABASE_PASSWORD,
       database: process.env.DATABASE_NAME,
+      ssl: process.env.DATABASE_SSL === 'true',
       entities: [User, RefreshToken, Note],
       synchronize: true,
     }),

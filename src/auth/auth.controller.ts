@@ -9,6 +9,7 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
 
 import { AuthService } from './auth.service';
@@ -86,12 +87,14 @@ export class AuthController {
     return { message: 'Sesión cerrada.' };
   }
 
+  @ApiBearerAuth()
   @UseGuards(AccessTokenGuard)
   @Get('me')
   me(@GetCurrentUser() user: { sub: string; email: string }) {
     return user;
   }
 
+  @ApiBearerAuth()
   @UseGuards(AccessTokenGuard)
   @Get('sessions')
   sessions(@GetCurrentUser('sub') userId: string) {

@@ -10,12 +10,14 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { NotesService } from './notes.service';
 import { CreateNoteDto } from './dto/create-note.dto';
 import { UpdateNoteDto } from './dto/update-note.dto';
-import { AccessTokenGuard } from 'src/auth/guards/access-token.guard';
-import { GetCurrentUser } from 'src/auth/decorators/get-current-user.decorator';
+import { AccessTokenGuard } from '../auth/guards/access-token.guard';
+import { GetCurrentUser } from '../auth/decorators/get-current-user.decorator';
 
+@ApiBearerAuth()
 @UseGuards(AccessTokenGuard)
 @Controller('notes')
 export class NotesController {

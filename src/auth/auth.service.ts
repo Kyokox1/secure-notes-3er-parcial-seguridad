@@ -10,7 +10,7 @@ import { Repository } from 'typeorm';
 import { randomUUID } from 'crypto';
 import * as argon2 from 'argon2';
 
-import { UsersService } from 'src/users/users.service';
+import { UsersService } from '../users/users.service';
 import { RefreshToken } from './refresh-token.entity';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
